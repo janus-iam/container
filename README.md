@@ -2,6 +2,10 @@
 
 Builds the base Janus Keycloak Docker image that is used in our cluster.
 
+```bash
+podman pull ghcr.io/janus-iam/identicons/janus-identicon-api
+```
+
 ## Extensions
 
 This distribution contains the following extensions:
