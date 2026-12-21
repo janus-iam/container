@@ -1,4 +1,4 @@
-ARG KEYCLOAK_VERSION=26.8.3
+ARG KEYCLOAK_VERSION=26.8.4
 
 FROM quay.io/keycloak/keycloak:${KEYCLOAK_VERSION} AS builder
 
