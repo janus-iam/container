@@ -8,7 +8,7 @@ podman pull ghcr.io/janus-iam/container/janus-keycloak
 
 ## Build
 
-The image clones [`janus-iam/keycloak-theme`](https://github.com/janus-iam/keycloak-theme) at the commit pinned by `KEYCLOAK_THEME_REF` in the `Containerfile`, runs that repo's `bun run package`, and copies the resulting JAR into `/opt/keycloak/providers/` before `kc.sh build`. Keycloak then registers the theme as `janus`.
+The image downloads the `janus-theme-<version>.jar` release asset from [`janus-iam/keycloak-theme`](https://github.com/janus-iam/keycloak-theme) at the version pinned by `KEYCLOAK_THEME_VERSION` in the `Containerfile`, and copies it to `/opt/keycloak/providers/janus-theme.jar` before `kc.sh build`. Keycloak then registers the theme as `janus`.
 
 ```bash
 podman build -f Containerfile -t janus-keycloak .

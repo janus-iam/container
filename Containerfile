@@ -1,38 +1,4 @@
-# syntax=docker/dockerfile:1
-
 ARG KEYCLOAK_VERSION=26.8.4
-
-# janus-iam/keycloak-theme has no tags or GitHub releases. Pin the commit that
-# matches package version 0.1.0 (Maven iam.janus:keycloak-theme:0.1.0).
-# renovate: datasource=git-refs depName=janus-iam/keycloak-theme
-ARG KEYCLOAK_THEME_REF=920900f5221d463773f4925aae2d3791d78ab75f
-
-FROM docker.io/oven/bun:1.5.0 AS theme
-ARG KEYCLOAK_THEME_REF
-USER root
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends git ca-certificates openjdk-21-jdk-headless \
-    && rm -rf /var/lib/apt/lists/*
-WORKDIR /src
-RUN set -eu; \
-    git init; \
-    git remote add origin https://github.com/janus-iam/keycloak-theme.git; \
-    GIT_TERMINAL_PROMPT=0 git fetch --depth 1 origin "${KEYCLOAK_THEME_REF}"; \
-    git checkout --detach FETCH_HEAD; \
-    actual="$(git rev-parse HEAD)"; \
-    if [ "$actual" != "${KEYCLOAK_THEME_REF}" ]; then \
-      echo "theme checkout ${actual} does not match KEYCLOAK_THEME_REF ${KEYCLOAK_THEME_REF}" >&2; \
-      exit 1; \
-    fi; \
-    rm -rf .git; \
-    bun install --frozen-lockfile; \
-    bun run package; \
-    set -- dist/janus-theme-*.jar; \
-    if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then \
-      echo "theme package did not produce exactly one dist/janus-theme-<version>.jar" >&2; \
-      exit 1; \
-    fi; \
-    cp "$1" /janus-theme.jar
 
 FROM quay.io/keycloak/keycloak:${KEYCLOAK_VERSION} AS builder
 
@@ -42,10 +8,13 @@ FROM quay.io/keycloak/keycloak:${KEYCLOAK_VERSION} AS builder
 # renovate: datasource=github-releases depName=FortuneN/kete
 ARG KETE_VERSION=2026.03.23.23.48
 
+# renovate: datasource=github-releases depName=janus-iam/keycloak-theme
+ARG KEYCLOAK_THEME_VERSION=0.1.0
+
 # ADD --chown=keycloak:keycloak --chmod=644 https://github.com/janus-iam/keycloak-totp-admin-api/releases/download/v${TOTP_ADMIN_API_VERSION}/keycloak-totp-admin-api-${TOTP_ADMIN_API_VERSION}.jar /opt/keycloak/providers/keycloak-totp-admin-api-${TOTP_ADMIN_API_VERSION}.jar
 
 ADD --chown=keycloak:keycloak --chmod=644 https://github.com/FortuneN/kete/releases/download/${KETE_VERSION}/kete.jar /opt/keycloak/providers/kete.jar
-COPY --from=theme --chown=keycloak:keycloak --chmod=644 /janus-theme.jar /opt/keycloak/providers/janus-theme.jar
+ADD --chown=keycloak:keycloak --chmod=644 https://github.com/janus-iam/keycloak-theme/releases/download/v${KEYCLOAK_THEME_VERSION}/janus-theme-${KEYCLOAK_THEME_VERSION}.jar /opt/keycloak/providers/janus-theme.jar
 
 # Build-time options passed only to `kc.sh build` are dropped when the container
 # starts without `--optimized`. Keycloak then rebuilds with defaults, which
