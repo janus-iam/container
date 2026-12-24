@@ -19,6 +19,14 @@ jobs:
                     - "26.8.1"
         steps:
             - uses: actions/checkout@v7
+            - name: Require theme repository token
+              env:
+                  KEYCLOAK_THEME_TOKEN: ${{ secrets.KEYCLOAK_THEME_TOKEN }}
+              run: |
+                  if [ -z "$KEYCLOAK_THEME_TOKEN" ]; then
+                    echo "KEYCLOAK_THEME_TOKEN is required to clone private janus-iam/keycloak-theme" >&2
+                    exit 1
+                  fi
             - uses: docker/setup-buildx-action@v4
             - uses: docker/login-action@v4
               with:
@@ -33,6 +41,8 @@ jobs:
                   context: .
                   build-args: |
                       KEYCLOAK_VERSION=${{ matrix.keycloak_version }}
+                  secrets: |
+                      keycloak_theme_token=${{ secrets.KEYCLOAK_THEME_TOKEN }}
                   tags: |
                       ghcr.io/janus-iam/container/janus-keycloak:${{ matrix.keycloak_version }}
                   platforms: linux/amd64,linux/arm64

@@ -12,6 +12,14 @@
     },
     {
       "customType": "regex",
+      "description": "keycloak-theme commit",
+      "managerFilePatterns": ["/(^|/)Containerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>.+?)\\s*ARG KEYCLOAK_THEME_REF=(?<currentValue>\\S+)"
+      ]
+    },
+    {
+      "customType": "regex",
       "description": "keycloak-totp-admin-api JAR version",
       "managerFilePatterns": ["/(^|/)Containerfile$/"],
       "matchStrings": [
