@@ -14,20 +14,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates openjdk-21-jdk-headless \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-# BuildKit secret keeps the token out of image layers and build history.
-# Pass it as: --secret id=keycloak_theme_token,env=KEYCLOAK_THEME_TOKEN
-RUN --mount=type=secret,id=keycloak_theme_token,required=true \
-    set -eu; \
-    token="$(tr -d '\n' < /run/secrets/keycloak_theme_token)"; \
-    if [ -z "$token" ]; then \
-      echo "keycloak_theme_token secret is empty" >&2; \
-      exit 1; \
-    fi; \
+RUN set -eu; \
     git init; \
     git remote add origin https://github.com/janus-iam/keycloak-theme.git; \
-    auth="$(printf 'x-access-token:%s' "$token" | base64 -w0)"; \
-    GIT_TERMINAL_PROMPT=0 git -c http.extraHeader="Authorization: Basic ${auth}" \
-      fetch --depth 1 origin "${KEYCLOAK_THEME_REF}"; \
+    GIT_TERMINAL_PROMPT=0 git fetch --depth 1 origin "${KEYCLOAK_THEME_REF}"; \
     git checkout --detach FETCH_HEAD; \
     actual="$(git rev-parse HEAD)"; \
     if [ "$actual" != "${KEYCLOAK_THEME_REF}" ]; then \

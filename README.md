@@ -8,19 +8,11 @@ podman pull ghcr.io/janus-iam/container/janus-keycloak
 
 ## Build
 
-The image clones private [`janus-iam/keycloak-theme`](https://github.com/janus-iam/keycloak-theme) at the commit pinned by `KEYCLOAK_THEME_REF` in the `Containerfile`, runs that repo's `bun run package`, and copies the resulting JAR into `/opt/keycloak/providers/` before `kc.sh build`. Keycloak then registers the theme as `janus`.
-
-Pass a token that can read the theme repository as a BuildKit secret. The token is not stored in the image.
+The image clones [`janus-iam/keycloak-theme`](https://github.com/janus-iam/keycloak-theme) at the commit pinned by `KEYCLOAK_THEME_REF` in the `Containerfile`, runs that repo's `bun run package`, and copies the resulting JAR into `/opt/keycloak/providers/` before `kc.sh build`. Keycloak then registers the theme as `janus`.
 
 ```bash
-export KEYCLOAK_THEME_TOKEN=... # contents:read on janus-iam/keycloak-theme
-podman build \
-  --secret id=keycloak_theme_token,env=KEYCLOAK_THEME_TOKEN \
-  -f Containerfile \
-  -t janus-keycloak .
+podman build -f Containerfile -t janus-keycloak .
 ```
-
-GitHub Actions reads the same token from the repository secret `KEYCLOAK_THEME_TOKEN`. The default `GITHUB_TOKEN` cannot clone another private repository.
 
 Bundling the theme does not select it. Each realm still needs Login, Account, Admin Console, and Email set to `janus` (Admin Console is set on the `master` realm).
 
