@@ -3,8 +3,18 @@
 Builds the base Janus Keycloak Docker image that is used in our cluster.
 
 ```bash
-podman pull ghcr.io/janus-iam/identicons/janus-identicon-api
+podman pull ghcr.io/janus-iam/container/janus-keycloak
 ```
+
+## Build
+
+The image downloads the `janus-theme-<version>.jar` release asset from [`janus-iam/keycloak-theme`](https://github.com/janus-iam/keycloak-theme) at the version pinned by `KEYCLOAK_THEME_VERSION` in the `Containerfile`, and copies it to `/opt/keycloak/providers/janus-theme.jar` before `kc.sh build`. Keycloak then registers the theme as `janus`.
+
+```bash
+podman build -f Containerfile -t janus-keycloak .
+```
+
+Bundling the theme does not select it. Each realm still needs Login, Account, Admin Console, and Email set to `janus` (Admin Console is set on the `master` realm).
 
 ## Extensions
 
@@ -14,6 +24,7 @@ This distribution contains the following extensions:
 | ---------------------- | ------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------ |
 | TOTP Admin API         | 🚫 | https://github.com/janus-iam/keycloak-totp-admin-api    | Exposes TOTP lifecycle endpoints in the Keycloak Admin REST API.         |
 | Kete                   | :white_check_mark: | https://github.com/FortuneN/kete                        | Streams matched Keycloak events to various destinations and formats.     |
+| Janus theme            | :white_check_mark: | https://github.com/janus-iam/keycloak-theme             | Native Keycloak theme `janus` (login, account, admin, email, welcome).   |
 
 ## Disabled features
 
@@ -30,7 +41,7 @@ The image disables the following Keycloak features via `KC_FEATURES_DISABLED`. T
 | `identity-brokering-api`  | OAuth 2.0 / OpenID Connect provider discovery and setup APIs.                                        |
 | `twitter-broker`          | Twitter as a social identity provider (brokering) option.                                            |
 | `kerberos`                | Kerberos / SSO integration for browser-based single sign-on.                                         |
-| `jwt-authorization-grant` | JWT-as-authorization-grant flow for client credential exchange.                                      |
+| `jwt-authorization-grant` | JWT-as-authorization-grant flow for client credential exchange.                                       |
 | `scim-api`                | SCIM 2.0 REST API for user and group provisioning.                                                   |
 | `ciba`                    | Client Initiated Backchannel Authentication (CIBA) — asynchronous device-to-server auth.             |
 | `step-up-authentication-saml` | Step-up authentication enforcement for SAML assertions.                                           |

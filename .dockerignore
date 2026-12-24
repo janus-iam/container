@@ -1,0 +1,5 @@
+.git
+.github
+README.md
+justfile
+.pre-commit-config.yaml

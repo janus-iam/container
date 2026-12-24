@@ -8,9 +8,13 @@ FROM quay.io/keycloak/keycloak:${KEYCLOAK_VERSION} AS builder
 # renovate: datasource=github-releases depName=FortuneN/kete
 ARG KETE_VERSION=2026.03.23.23.48
 
+# renovate: datasource=github-releases depName=janus-iam/keycloak-theme
+ARG KEYCLOAK_THEME_VERSION=0.1.0
+
 # ADD --chown=keycloak:keycloak --chmod=644 https://github.com/janus-iam/keycloak-totp-admin-api/releases/download/v${TOTP_ADMIN_API_VERSION}/keycloak-totp-admin-api-${TOTP_ADMIN_API_VERSION}.jar /opt/keycloak/providers/keycloak-totp-admin-api-${TOTP_ADMIN_API_VERSION}.jar
 
 ADD --chown=keycloak:keycloak --chmod=644 https://github.com/FortuneN/kete/releases/download/${KETE_VERSION}/kete.jar /opt/keycloak/providers/kete.jar
+ADD --chown=keycloak:keycloak --chmod=644 https://github.com/janus-iam/keycloak-theme/releases/download/v${KEYCLOAK_THEME_VERSION}/janus-theme-${KEYCLOAK_THEME_VERSION}.jar /opt/keycloak/providers/janus-theme.jar
 
 # Build-time options passed only to `kc.sh build` are dropped when the container
 # starts without `--optimized`. Keycloak then rebuilds with defaults, which

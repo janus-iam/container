@@ -1,0 +1,34 @@
+name: Build Keycloak image on pull request
+
+on:
+  pull_request:
+    paths:
+      - Containerfile
+      - .github/workflows/build-pull-request.yml
+      - .github/workflows/build-new-version.yml
+      - .github/workflows/build-on-demand.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04-arm
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read Keycloak version from Containerfile
+        id: keycloak
+        run: |
+          version=$(grep -E '^ARG KEYCLOAK_VERSION=' Containerfile | cut -d= -f2)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/build-push-action@v7
+        with:
+          push: false
+          file: Containerfile
+          context: .
+          build-args: |
+            KEYCLOAK_VERSION=${{ steps.keycloak.outputs.version }}
+          tags: janus-keycloak:pr
