@@ -25,6 +25,9 @@ This distribution contains the following extensions:
 | TOTP Admin API         | 🚫 | https://github.com/janus-iam/keycloak-totp-admin-api    | Exposes TOTP lifecycle endpoints in the Keycloak Admin REST API.         |
 | Kete                   | :white_check_mark: | https://github.com/FortuneN/kete                        | Streams matched Keycloak events to various destinations and formats.     |
 | Janus theme            | :white_check_mark: | https://github.com/janus-iam/keycloak-theme             | Native Keycloak theme `janus` (login, account, admin, email, welcome).   |
+| ALTCHA                 | :white_check_mark: | https://git.lacontrevoie.fr/lacontrevoie/keycloak-altcha | Self-hosted proof-of-work captcha for the registration flow.             |
+
+Bundling ALTCHA does not enable it. Each realm needs a registration flow containing the **ALTCHA** step, and the login theme must render the widget in `login/register.ftl`. The `janus` theme does not include the widget as of 0.1.0. See the [upstream instructions](https://git.lacontrevoie.fr/lacontrevoie/keycloak-altcha).
 
 ## Disabled features
 
