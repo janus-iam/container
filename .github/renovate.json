@@ -51,8 +51,10 @@
     },
     {
       "matchDatasources": ["github-releases"],
+      "description": "kete tags are zero-padded timestamps (YYYY.MM.DD.HH.mm), which the default semver-coerced versioning rejects",
       "matchDepNames": ["FortuneN/kete"],
-      "automerge": true
+      "automerge": true,
+      "versioning": "loose"
     },
     {
       "matchDatasources": ["github-releases"],
