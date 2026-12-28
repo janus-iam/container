@@ -6,7 +6,7 @@ FROM quay.io/keycloak/keycloak:${KEYCLOAK_VERSION} AS builder
 #ARG TOTP_ADMIN_API_VERSION=1.2.0
 
 # renovate: datasource=github-releases depName=FortuneN/kete
-ARG KETE_VERSION=2026.12.28.05.25
+ARG KETE_VERSION=2026.12.28.16.25
 
 # renovate: datasource=github-releases depName=janus-iam/keycloak-theme
 ARG KEYCLOAK_THEME_VERSION=0.1.0
