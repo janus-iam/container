@@ -23,7 +23,7 @@ ADD --chown=keycloak:keycloak --chmod=644 https://github.com/janus-iam/keycloak-
 ENV KC_DB=postgres \
     KC_HEALTH_ENABLED=true \
     KC_METRICS_ENABLED=true \
-    KC_TRACING_ENABLED=true \
+    KC_TRACING_ENABLED=false \
     KC_SPI_EVENTS_LISTENER__KETE__ENABLED=true \
     KC_SPI_EVENTS_LISTENER__KETE__METRICS_ENABLED=true \
     KC_FEATURES_DISABLED=organization,workflows,impersonation,authorization,scripts,admin-fine-grained-authz,identity-brokering-api,twitter-broker,kerberos,jwt-authorization-grant,scim-api,ciba,step-up-authentication-saml,workflows,scripts,user-event-metrics,log-mdc
@@ -36,7 +36,7 @@ COPY --from=builder /opt/keycloak/ /opt/keycloak/
 ENV KC_DB=postgres \
     KC_HEALTH_ENABLED=true \
     KC_METRICS_ENABLED=true \
-    KC_TRACING_ENABLED=true \
+    KC_TRACING_ENABLED=false \
     KC_SPI_EVENTS_LISTENER__KETE__ENABLED=true \
     KC_SPI_EVENTS_LISTENER__KETE__METRICS_ENABLED=true \
     KC_FEATURES_DISABLED=organization,workflows,impersonation,authorization,scripts,admin-fine-grained-authz,identity-brokering-api,twitter-broker,kerberos,jwt-authorization-grant,scim-api,ciba,step-up-authentication-saml,workflows,scripts,user-event-metrics,log-mdc
